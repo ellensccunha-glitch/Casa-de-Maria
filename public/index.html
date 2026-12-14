@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casa de Maria · Temporada no campo</title>
+  <meta name="description" content="Casa de Maria: casa de campo para aluguel por temporada, com varandas, redes e vista para a mata. Consulte a disponibilidade e solicite sua reserva.">
+  <meta name="theme-color" content="#1f3a2d">
+  <meta property="og:title" content="Casa de Maria">
+  <meta property="og:description" content="Casa de campo para temporada, com varandas, redes e vista para a mata.">
+  <meta property="og:image" content="/fotos/18-varanda-rede-ceu.jpg">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/fotos/18-varanda-rede-ceu.jpg">
+  <link rel="preload" as="image" href="/img/logo-casa-de-maria.webp">
+  <link rel="stylesheet" href="/css/site.css?v=10">
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar" id="topbar">
+    <a href="#inicio" class="brand" aria-label="Casa de Maria — início">
+      <span class="brand__small">Casa de</span>
+      <span class="brand__name" data-bind="name">Maria</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Seções">
+      <a href="#a-casa">A casa</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#detalhes">Detalhes</a>
+      <a href="#localizacao" data-section-link="localizacao">Localização</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="#disponibilidade" class="btn btn--small btn--light nav__cta">Ver datas</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="conteudo">
+    <!-- ======================================================== HERO -->
+    <section class="hero" id="inicio">
+      <img class="hero__img" id="heroImg" src="/fotos/18-varanda-rede-ceu.jpg" alt="Rede na varanda com vista para a mata e as serras" fetchpriority="high">
+      <div class="hero__shade"></div>
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--light" id="heroLocation" hidden></p>
+        <h1 class="hero__title hero__title--logo">
+          <span class="hero__logo"><img src="/img/logo-casa-de-maria.webp" alt="" width="2000" height="2000" fetchpriority="high"></span>
+          <span class="sr-only"><span class="hero__lar">Casa de</span> <span data-bind="nameRest">Maria</span></span>
+        </h1>
+        <p class="hero__tagline" data-bind="tagline"></p>
+      </div>
+
+      <form class="search" id="searchForm" aria-label="Consultar disponibilidade">
+        <label class="search__field">
+          <span>Entrada</span>
+          <input type="date" name="checkIn" required>
+        </label>
+        <label class="search__field">
+          <span>Saída</span>
+          <input type="date" name="checkOut" required>
+        </label>
+        <label class="search__field search__field--guests">
+          <span>Hóspedes</span>
+          <select name="guests" id="searchGuests"></select>
+        </label>
+        <button class="btn btn--primary search__btn" type="submit">Consultar disponibilidade</button>
+      </form>
+    </section>
+
+    <!-- ======================================================== A CASA -->
+    <section class="intro section" id="a-casa">
+      <div class="wrap intro__grid">
+        <div class="intro__text reveal">
+          <p class="eyebrow">A casa</p>
+          <p class="intro__lead" data-bind="intro"></p>
+          <p class="intro__desc" data-bind="description"></p>
+          <a href="#galeria" class="link-arrow">Conhecer os ambientes</a>
+        </div>
+        <figure class="intro__figure reveal">
+          <img src="/fotos/09-porta-varanda-vista.jpg" alt="Portas verdes abertas para a varanda, com vista para a mata" loading="lazy">
+        </figure>
+        <figure class="intro__figure intro__figure--small reveal">
+          <img src="/fotos/05-mesa-posta-janela.jpg" alt="Mesa posta diante de uma janela em arco com vista para as serras" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <ol class="highlights" id="highlights"></ol>
+      </div>
+    </section>
+
+    <!-- ======================================================== GALERIA -->
+    <section class="gallery section section--paper" id="galeria">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Galeria</p>
+          <h2 class="section__title">Cada canto, <em>com calma</em></h2>
+        </div>
+        <div class="tabs" id="galleryTabs" role="tablist" aria-label="Ambientes"></div>
+        <div class="masonry" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================== DETALHES -->
+    <section class="details section" id="detalhes">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Detalhes da hospedagem</p>
+          <h2 class="section__title">Tudo o que você precisa <em>saber antes de chegar</em></h2>
+        </div>
+        <dl class="facts" id="facts"></dl>
+        <div class="details__grid">
+          <div class="panel" id="amenitiesPanel">
+            <h3 class="panel__title">Estrutura e comodidades</h3>
+            <ul class="amenities" id="amenities"></ul>
+          </div>
+          <div class="panel" id="rulesPanel">
+            <h3 class="panel__title">Horários e regras</h3>
+            <div id="times" class="times"></div>
+            <ul class="rules" id="rules"></ul>
+            <div id="policies" class="policies"></div>
+          </div>
+        </div>
+        <p class="empty-note" id="detailsEmpty" hidden>
+          Estamos finalizando as informações detalhadas da casa. Enquanto isso, fale com a gente — respondemos qualquer dúvida.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================== LOCALIZAÇÃO -->
+    <section class="location section section--forest" id="localizacao" hidden>
+      <div class="wrap location__grid">
+        <div class="location__text">
+          <p class="eyebrow eyebrow--light">Localização</p>
+          <h2 class="section__title section__title--light" id="locTitle"></h2>
+          <p class="location__region" id="locRegion"></p>
+          <ul class="nearby" id="nearby"></ul>
+          <p class="location__note">Por segurança, o endereço exato é enviado apenas aos hóspedes com reserva confirmada.</p>
+        </div>
+        <div class="location__map" id="mapBox" hidden>
+          <iframe id="mapFrame" title="Mapa com a região aproximada da casa" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <span class="location__area" aria-hidden="true"></span>
+          <span class="location__badge">Região aproximada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== DISPONIBILIDADE -->
+    <section class="availability section section--paper" id="disponibilidade">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow">Disponibilidade e valores</p>
+          <h2 class="section__title">Escolha as datas <em>da sua estadia</em></h2>
+          <p class="section__sub">Toque no dia de chegada e depois no dia de saída. Os dias riscados já estão reservados ou bloqueados.</p>
+        </div>
+
+        <div class="booking">
+          <div class="cal" id="calendar">
+            <div class="cal__bar">
+              <button class="cal__nav" id="calPrev" aria-label="Mês anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+              </button>
+              <button class="cal__nav" id="calNext" aria-label="Próximo mês">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+            <div class="cal__months" id="calMonths"></div>
+            <div class="cal__foot">
+              <ul class="legend">
+                <li><i class="legend__dot legend__dot--free"></i>Disponível</li>
+                <li><i class="legend__dot legend__dot--busy"></i>Indisponível</li>
+                <li><i class="legend__dot legend__dot--sel"></i>Sua seleção</li>
+              </ul>
+              <button class="link-btn" id="calClear" type="button">Limpar datas</button>
+            </div>
+          </div>
+
+          <aside class="quote" id="quote" aria-live="polite">
+            <div class="quote__dates">
+              <div><span>Entrada</span><strong id="qIn">—</strong></div>
+              <div><span>Saída</span><strong id="qOut">—</strong></div>
+            </div>
+            <div class="quote__guests">
+              <span>Hóspedes</span>
+              <div class="stepper">
+                <button type="button" id="gMinus" aria-label="Menos hóspedes">−</button>
+                <output id="gCount">2</output>
+                <button type="button" id="gPlus" aria-label="Mais hóspedes">+</button>
+              </div>
+            </div>
+            <div class="quote__body" id="quoteBody">
+              <p class="quote__hint">Selecione as datas no calendário para ver a simulação de valores.</p>
+            </div>
+            <button class="btn btn--primary btn--block" id="requestBtn" disabled>Solicitar reserva</button>
+            <p class="quote__legal">A simulação não é uma reserva. A hospedagem só é garantida após a confirmação do anfitrião.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== FAQ -->
+    <section class="faq section" id="duvidas">
+      <div class="wrap faq__grid">
+        <div>
+          <p class="eyebrow">Perguntas frequentes</p>
+          <h2 class="section__title">Ficou alguma <em>dúvida?</em></h2>
+          <p class="section__sub" id="faqContact">Se a sua pergunta não estiver aqui, fale com a gente.</p>
+        </div>
+        <div class="faq__list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================== FECHAMENTO -->
+    <section class="closing">
+      <img src="/fotos/19-janela-vista.jpg" alt="Janela em arco aberta para a mata sob céu azul" loading="lazy">
+      <div class="closing__content">
+        <p class="closing__quote">A janela aberta, a rede armada<br>e nada marcado para amanhã.</p>
+        <a href="#disponibilidade" class="btn btn--light">Ver datas disponíveis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a href="#inicio" class="brand brand--footer"><span class="brand__small">Casa de</span><span class="brand__name" data-bind="name">Maria</span></a>
+        <p class="footer__loc" id="footerLoc"></p>
+      </div>
+      <div class="footer__links">
+        <a href="#disponibilidade">Disponibilidade</a>
+        <a href="#duvidas">Perguntas frequentes</a>
+        <button type="button" class="link-btn link-btn--light" id="privacyOpen">Privacidade e dados pessoais</button>
+        <a href="/admin" rel="nofollow">Área do anfitrião</a>
+      </div>
+      <div class="footer__contact" id="footerContact"></div>
+    </div>
+    <p class="footer__copy wrap">© <span id="year"></span> <span data-bind="name">Casa de Maria</span></p>
+  </footer>
+
+  <a class="wa-float" id="waFloat" target="_blank" rel="noopener" hidden aria-label="Conversar pelo WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.1c1.8 1 3.9 1.6 6 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4a10.4 10.4 0 01-1.6-5.6C5.4 9.9 10.2 5.2 16 5.2s10.6 4.7 10.6 10.5S21.8 26.2 16 26.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span>Fale conosco</span>
+  </a>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+    <button class="lightbox__close" id="lbClose" aria-label="Fechar">×</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lbPrev" aria-label="Foto anterior">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lbImg" alt="">
+      <figcaption><span id="lbCaption"></span><span id="lbCount" class="lightbox__count"></span></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__nav--next" id="lbNext" aria-label="Próxima foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <!-- Solicitação de reserva -->
+  <div class="modal" id="requestModal" role="dialog" aria-modal="true" aria-labelledby="reqTitle" hidden>
+    <div class="modal__card">
+      <button class="modal__close" data-close aria-label="Fechar">×</button>
+
+      <div id="reqFormView">
+        <p class="eyebrow">Solicitação de reserva</p>
+        <h2 class="modal__title" id="reqTitle">Quase lá</h2>
+        <div class="req-summary" id="reqSummary"></div>
+        <form id="reqForm" novalidate>
+          <label class="field">
+            <span>Nome completo</span>
+            <input name="name" autocomplete="name" required maxlength="120">
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Telefone / WhatsApp</span>
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required maxlength="30">
+            </label>
+            <label class="field">
+              <span>E-mail</span>
+              <input name="email" type="email" autocomplete="email" required maxlength="160">
+            </label>
+          </div>
+          <label class="field">
+            <span>Observações <em>(opcional)</em></span>
+            <textarea name="notes" rows="3" maxlength="1500" placeholder="Horário previsto de chegada, ocasião especial, dúvidas…"></textarea>
+          </label>
+          <label class="hp" aria-hidden="true">Site<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="check">
+            <input type="checkbox" name="consent" required>
+            <span>Concordo com o uso dos meus dados para responder a esta solicitação e organizar a hospedagem, conforme a
+              <button type="button" class="link-btn" data-privacy>política de privacidade</button>.</span>
+          </label>
+          <p class="form-error" id="reqError" role="alert" hidden></p>
+          <button class="btn btn--primary btn--block" type="submit" id="reqSubmit">Enviar solicitação</button>
+          <p class="quote__legal">Nenhum pagamento é feito agora. O anfitrião entrará em contato para confirmar.</p>
+        </form>
+      </div>
+
+      <div id="reqDoneView" hidden>
+        <div class="done__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path d="M14 25l7 7 13-15"/></svg>
+        </div>
+        <p class="eyebrow">Solicitação enviada</p>
+        <h2 class="modal__title">Recebemos o seu pedido</h2>
+        <dl class="done__list" id="doneList"></dl>
+        <p class="done__text" id="doneText"></p>
+        <a class="btn btn--wa btn--block" id="doneWa" target="_blank" rel="noopener" hidden>Avisar o anfitrião pelo WhatsApp</a>
+        <button class="btn btn--ghost btn--block" data-close>Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacidade -->
+  <div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privTitle" hidden>
+    <div class="modal__card modal__card--text">
+      <button class="modal__close" data-close aria-label="Fechar">×</button>
+      <p class="eyebrow">LGPD</p>
+      <h2 class="modal__title" id="privTitle">Privacidade e dados pessoais</h2>
+      <div class="prose">
+        <p><strong>Quais dados coletamos.</strong> Somente os dados que você informa no formulário de solicitação de reserva: nome completo, telefone/WhatsApp, e-mail, período, quantidade de hóspedes e observações.</p>
+        <p><strong>Para que usamos.</strong> Para responder à sua solicitação, combinar e organizar a hospedagem e cumprir obrigações legais. Não vendemos nem compartilhamos seus dados para fins de publicidade.</p>
+        <p><strong>Base legal.</strong> Seu consentimento e a execução de procedimentos preliminares ao contrato de hospedagem (art. 7º, I e V, da Lei 13.709/2018).</p>
+        <p><strong>Onde ficam.</strong> Em banco de dados próprio do site, com acesso restrito ao anfitrião por login e senha.</p>
+        <p><strong>Seus direitos.</strong> Você pode pedir acesso, correção ou exclusão dos seus dados a qualquer momento <span id="privContact">pelos canais de contato do site</span>.</p>
+        <p><strong>Cookies.</strong> O site público não usa cookies de rastreamento nem de publicidade.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/site.js?v=3" defer></script>
+</body>
+</html>

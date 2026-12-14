@@ -1,0 +1,5 @@
+# Dados locais (reservas, senha inicial do painel, fotos enviadas) — nunca vão para o git
+data/
+node_modules/
+.netlify/
+.env

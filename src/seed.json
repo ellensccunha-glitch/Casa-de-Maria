@@ -1,0 +1,103 @@
+{
+  "property": {
+    "name": "Casa de Maria",
+    "tagline": "Uma casa de campo para desacelerar, com a mata inteira na janela.",
+    "intro": "Casas em tijolinho, janelas verdes em arco e varandas abertas para o vale. Na Casa de Maria, o dia começa na rede, passa pela mesa posta com vista para as montanhas e termina no gramado, olhando o céu.",
+    "description": "A propriedade reúne construções em tijolinho aparente com janelas e portas de madeira pintadas de verde, cercadas por gramado e cerca-viva. Por dentro, a sala de jantar tem pé-direito alto, mesa de tampo de mármore e móveis de madeira escura; os quartos ficam no sótão, sob o telhado inclinado; e as varandas, com redes, se abrem para uma vista ampla da mata e das serras ao redor.",
+    "city": "Gravatá",
+    "state": "Pernambuco",
+    "region": "Novo Gravatá",
+    "map": {
+      "lat": -8.18,
+      "lng": -35.53,
+      "zoom": 13
+    },
+    "highlights": [
+      {
+        "title": "Vista para o vale",
+        "text": "Varandas, portas e janelas abertas para a mata e as serras."
+      },
+      {
+        "title": "Redes na varanda",
+        "text": "Lugar certo para ler, cochilar e ver o tempo passar."
+      },
+      {
+        "title": "Gramado amplo",
+        "text": "Espaço ao ar livre, cercado por cerca-viva."
+      },
+      {
+        "title": "Casa com alma",
+        "text": "Tijolinho, janelas em arco e móveis de madeira com história."
+      }
+    ],
+    "facts": {
+      "maxGuests": 14,
+      "bedrooms": 3,
+      "beds": "5 CAMAS DE CASAL, 1 CAMA DE SOLTEIRO. 3 COLCHÕES EXTRAS",
+      "bathrooms": 2,
+      "parkingSpots": 3
+    },
+    "amenities": {
+      "kitchen": "COMPLETO",
+      "airConditioning": "NÃO POSSUI",
+      "leisure": "SIM",
+      "bbq": "SIM",
+      "pool": "NÃO",
+      "parking": "SIM",
+      "wifi": "SIM",
+      "linens": "NÃO",
+      "appliances": "SIM"
+    },
+    "checkInTime": "A PARTIR DAS 14H",
+    "checkOutTime": "ATÉ AS 12H",
+    "rules": [
+      "SEM SOM ALTO APÓS AS 23H"
+    ],
+    "petsPolicy": "SIM",
+    "partiesPolicy": "SIM",
+    "nearby": [
+      {
+        "name": "Sinatra Restaurante",
+        "distance": "≈ 700 m",
+        "kind": "Restaurante"
+      }
+    ],
+    "faq": [
+      {
+        "q": "A simulação de valores já garante a minha reserva?",
+        "a": "Não. A simulação mostra apenas uma estimativa. A hospedagem só é garantida depois que o anfitrião analisa a sua solicitação e confirma a reserva."
+      },
+      {
+        "q": "Como fico sabendo se a reserva foi confirmada?",
+        "a": "Depois de enviar a solicitação, o anfitrião entra em contato pelo telefone/WhatsApp ou e-mail informados para combinar os detalhes e confirmar a hospedagem."
+      },
+      {
+        "q": "Por que o endereço exato não aparece no site?",
+        "a": "Por segurança, o endereço completo é enviado somente aos hóspedes com reserva confirmada. No site você encontra a região aproximada."
+      },
+      {
+        "q": "Os meus dados pessoais ficam protegidos?",
+        "a": "Sim. Usamos seus dados apenas para responder à sua solicitação e organizar a hospedagem, conforme a Lei Geral de Proteção de Dados (LGPD). Você pode pedir a exclusão deles a qualquer momento."
+      }
+    ],
+    "contact": {
+      "whatsapp": "55 81 99900-1070",
+      "email": "casademaria.gravata@gmail.com"
+    },
+    "whatsappMessage": "Olá! Conheci a Casa de Maria pelo site e tenho interesse em me hospedar. Gostaria de saber mais informações!"
+  },
+  "pricing": {
+    "weekdayRate": null,
+    "weekendRate": null,
+    "weekendNights": [
+      5,
+      6
+    ],
+    "cleaningFee": 0,
+    "includedGuests": null,
+    "extraGuestFee": 0,
+    "discounts": [],
+    "minNights": 1,
+    "holdHours": 0
+  }
+}

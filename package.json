@@ -1,0 +1,16 @@
+{
+  "name": "casa-de-maria",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Site e sistema de reservas da Casa de Maria (aluguel por temporada)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
