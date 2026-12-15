@@ -59,8 +59,9 @@ function fileStorage(dir) {
 }
 
 // ------------------------------------------------------------------ Netlify
-function blobsStorage() {
-  const { getStore } = require('@netlify/blobs');
+// getStore vem de `import { getStore } from '@netlify/blobs'` na função do Netlify
+// (import estático, para o empacotador do Netlify incluir a biblioteca).
+function blobsStorage({ getStore }) {
   // As lojas são abertas a cada uso: o contexto do Netlify é ligado à requisição.
   const db = () => getStore({ name: 'casa-de-maria', consistency: 'strong' });
   const files = () => getStore({ name: 'casa-de-maria-uploads', consistency: 'strong' });
